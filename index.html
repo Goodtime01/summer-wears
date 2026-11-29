@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Wears — Wear The Summer. Own Every Season.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-root">Skip to main content</a>
 
+  <div class="announcement-bar" role="region" aria-label="Promotions">
+    Complimentary Nationwide Delivery Over ₦150,000 · Use Code <strong>SUMMER10</strong> for 10% Off
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="icon-btn mobile-only" type="button" data-action="toggle-menu" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <a href="#/home" class="brand-logo" data-action="nav" data-route="home">
+        SUMMER WEARS
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#/home" data-action="nav" data-route="home">Home</a>
+        <a href="#/shop" data-action="nav" data-route="shop">Shop</a>
+        <a href="#/lookbook" data-action="nav" data-route="lookbook">Lookbook</a>
+        <a href="#/about" data-action="nav" data-route="about">About</a>
+        <a href="#/contact" data-action="nav" data-route="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-action="toggle-search" aria-label="Search catalog">
+          <span aria-hidden="true">⌕</span>
+        </button>
+        <a href="#/shop" class="icon-btn" data-action="nav-wishlist" aria-label="View saved wishlist items">
+          <span aria-hidden="true">♡</span>
+          <span class="badge" id="wish-count">0</span>
+        </a>
+        <button class="icon-btn" type="button" data-action="toggle-cart" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer">
+          <span aria-hidden="true">Bag</span>
+          <span class="badge badge-cta" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobile navigation">
+      <a href="#/home" data-action="nav" data-route="home">Home</a>
+      <a href="#/shop" data-action="nav" data-route="shop">Shop Collection</a>
+      <a href="#/lookbook" data-action="nav" data-route="lookbook">Lookbook 2026</a>
+      <a href="#/about" data-action="nav" data-route="about">About Atelier</a>
+      <a href="#/contact" data-action="nav" data-route="contact">Contact</a>
+      <a href="#/cart" data-action="nav" data-route="cart">Shopping Bag</a>
+    </nav>
+  </header>
+
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search products">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>Search Summer Wears</h2>
+        <button class="icon-btn" type="button" data-action="close-overlays" aria-label="Close search">✕</button>
+      </div>
+      <form id="global-search-form" class="search-form">
+        <label for="global-search-input" class="sr-only">Search pieces</label>
+        <input id="global-search-input" type="search" placeholder="Search linen, satin, gold hoops, sandals..." autocomplete="off" />
+        <button type="submit" class="btn btn-cta">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <aside id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Your Bag</h2>
+        <button class="icon-btn" type="button" data-action="close-overlays" aria-label="Close bag">✕</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <main id="app-root" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">SUMMER WEARS</p>
+        <p class="muted">Wear The Summer. Own Every Season.</p>
+        <p class="muted small">Lagos · Abuja · Worldwide</p>
+      </div>
+      <div>
+        <h3>Collections</h3>
+        <ul>
+          <li><a href="#/shop" data-action="nav" data-route="shop" data-cat="Dresses">Dresses</a></li>
+          <li><a href="#/shop" data-action="nav" data-route="shop" data-cat="Unisex Sets">Unisex Sets</a></li>
+          <li><a href="#/shop" data-action="nav" data-route="shop" data-cat="Jewelry">Jewelry</a></li>
+          <li><a href="#/shop" data-action="nav" data-route="shop" data-cat="Bags">Bags &amp; Shoes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Maison</h3>
+        <ul>
+          <li><a href="#/about" data-action="nav" data-route="about">Brand Story</a></li>
+          <li><a href="#/lookbook" data-action="nav" data-route="lookbook">Summer 2026 Lookbook</a></li>
+          <li><a href="#/cart" data-action="nav" data-route="cart">Shipping &amp; Bag</a></li>
+          <li><a href="#/contact" data-action="nav" data-route="contact">Client Concierge</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Concierge</h3>
+        <p class="small">WhatsApp: +234 800 000 0000</p>
+        <p class="small">IG: @summerwears.ng</p>
+        <p class="small">concierge@summerwears-placeholder.com</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Summer Wears. All rights reserved.</span>
+      <span>Prices in Nigerian Naira (₦ NGN)</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="pages.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>
