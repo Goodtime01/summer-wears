@@ -13,18 +13,16 @@
   <a class="skip-link" href="#app-root">Skip to main content</a>
 
   <div class="announcement-bar" role="region" aria-label="Promotions">
-    Complimentary Nationwide Delivery Over ₦150,000 · Use Code <strong>SUMMER10</strong> for 10% Off
+    Free Nationwide Delivery Over ₦150,000 · Sign In With Email for Drop Alerts &amp; <strong>SUMMER10</strong>
   </div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <button class="icon-btn mobile-only" type="button" data-action="toggle-menu" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+      <button class="icon-btn mobile-only" type="button" data-action="toggle-menu" aria-label="Toggle navigation menu">
         <span aria-hidden="true">☰</span>
       </button>
 
-      <a href="#/home" class="brand-logo" data-action="nav" data-route="home">
-        SUMMER WEARS
-      </a>
+      <a href="#/home" class="brand-logo" data-action="nav" data-route="home">SUMMER WEARS</a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#/home" data-action="nav" data-route="home">Home</a>
@@ -35,16 +33,13 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn" type="button" data-action="toggle-search" aria-label="Search catalog">
-          <span aria-hidden="true">⌕</span>
-        </button>
-        <a href="#/shop" class="icon-btn" data-action="nav-wishlist" aria-label="View saved wishlist items">
-          <span aria-hidden="true">♡</span>
-          <span class="badge" id="wish-count">0</span>
+        <button class="vip-pill" type="button" id="header-signin-btn" data-action="open-signin">Sign In</button>
+        <button class="icon-btn" type="button" data-action="toggle-search" aria-label="Search catalog">⌕</button>
+        <a href="#/shop" class="icon-btn" data-action="nav-wishlist" aria-label="Saved wishlist">
+          <span aria-hidden="true">♡</span><span class="badge" id="wish-count">0</span>
         </a>
-        <button class="icon-btn" type="button" data-action="toggle-cart" aria-label="Open shopping bag" aria-expanded="false" aria-controls="cart-drawer">
-          <span aria-hidden="true">Bag</span>
-          <span class="badge badge-cta" id="cart-count">0</span>
+        <button class="icon-btn" type="button" data-action="toggle-cart" aria-label="Open shopping bag">
+          <span aria-hidden="true">Bag</span><span class="badge badge-cta" id="cart-count">0</span>
         </button>
       </div>
     </div>
@@ -67,10 +62,18 @@
       </div>
       <form id="global-search-form" class="search-form">
         <label for="global-search-input" class="sr-only">Search pieces</label>
-        <input id="global-search-input" type="search" placeholder="Search linen, satin, gold hoops, sandals..." autocomplete="off" />
+        <input id="global-search-input" type="search" placeholder="Search dresses, sets, gold hoops, sandals..." autocomplete="off" />
         <button type="submit" class="btn btn-cta">Search</button>
       </form>
     </div>
+  </div>
+
+  <div id="signin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sign in for updates">
+    <div class="modal-panel" id="signin-modal-body"></div>
+  </div>
+
+  <div id="quickview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Product quick view">
+    <div class="modal-panel modal-wide" id="quickview-body"></div>
   </div>
 
   <aside id="cart-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping bag">
@@ -84,6 +87,10 @@
   </aside>
 
   <main id="app-root" tabindex="-1"></main>
+
+  <a class="floating-wa" id="floating-wa" href="https://wa.me/2349043478732" target="_blank" rel="noopener noreferrer" aria-label="Chat with Summer Wears on WhatsApp">
+    WhatsApp Concierge
+  </a>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -112,9 +119,9 @@
       </div>
       <div>
         <h3>Concierge</h3>
-        <p class="small">WhatsApp: +234 800 000 0000</p>
-        <p class="small">IG: @summerwears.ng</p>
-        <p class="small">concierge@summerwears-placeholder.com</p>
+        <p class="small">WhatsApp: +234 904 347 8732</p>
+        <p class="small">Instagram: @summerwears.ng</p>
+        <p class="small">Email: [ADD YOUR EMAIL HERE]</p>
       </div>
     </div>
     <div class="container footer-bottom">
