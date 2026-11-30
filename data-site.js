@@ -4,7 +4,8 @@ window.SW_SITE = {
     tagline: "Wear The Summer. Own Every Season.",
     whatsappRaw: "2349043478732",
     whatsappDisplay: "+234 904 347 8732",
-    email: "[YOUR_EMAIL_HERE]", // REPLACE WITH YOUR REAL EMAIL
+    email: "concierge@summerwears.com", // REPLACE WITH YOUR REAL EMAIL
+    formspreeUrl: "https://formspree.io/f/YOUR_FORMSPREE_ID", // PASTE YOUR FORMSPREE URL
     instagram: "@summerwears.ng",
     freeDeliveryThreshold: 150000,
     fees: { lagos: 4500, interstate: 7500, express: 8000, pickup: 0 },
