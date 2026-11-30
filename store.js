@@ -14,23 +14,25 @@
       checkoutDraft: { name: "", phone: "", address: "", state: "Lagos", method: "standard", payment: "transfer" },
       lastOrder: null
     },
-    esc(s) {
-      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-    },
-    formatNGN(n) {
-      return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(Number(n) || 0);
-    },
+    esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); },
+    formatNGN(n) { return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(Number(n) || 0); },
     waLink(msg) { return `https://wa.me/${CONFIG.whatsappRaw}?text=${encodeURIComponent(msg)}`; },
     getProduct(id) { return PRODUCTS.find((p) => p.id === id) || PRODUCTS[0]; },
     toast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
+      const el = document.getElementById("toast"); if (!el) return;
       el.textContent = msg; el.classList.add("show");
       clearTimeout(this._t); this._t = setTimeout(() => el.classList.remove("show"), 2600);
     },
+    async sendFormspree(payload) {
+      const url = CONFIG.formspreeUrl || "";
+      if (!url || url.includes("YOUR_FORMSPREE_ID")) return { ok: false, placeholder: true };
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) });
+        return { ok: r.ok, placeholder: false };
+      } catch { return { ok: false, placeholder: false }; }
+    },
     updateBadges() {
-      const c = this.state.cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("cart-count").textContent = String(c);
+      document.getElementById("cart-count").textContent = String(this.state.cart.reduce((s, i) => s + i.qty, 0));
       document.getElementById("wish-count").textContent = String(this.state.wishlist.length);
       const vb = document.getElementById("vip-btn");
       if (vb) vb.textContent = this.state.user ? `VIP: ${this.state.user.name.split(" ")[0]}` : "Sign In";
@@ -38,14 +40,9 @@
     signInUser(name, email, prefs) {
       this.state.user = { name, email, prefs };
       if (name && !this.state.checkoutDraft.name) this.state.checkoutDraft.name = name;
-      save("sw_user_v1", this.state.user);
-      this.updateBadges();
-      this.toast(`Signed in as ${email} — Updates active!`);
+      save("sw_user_v1", this.state.user); this.updateBadges();
     },
-    signOutUser() {
-      this.state.user = null; save("sw_user_v1", null);
-      this.updateBadges(); this.toast("Signed out");
-    },
+    signOutUser() { this.state.user = null; save("sw_user_v1", null); this.updateBadges(); this.toast("Signed out"); },
     addToCart(id, size, color, qty = 1) {
       const p = this.getProduct(id), sz = size || p.sizes[0], cl = color || p.colors[0];
       const ex = this.state.cart.find((i) => i.id === p.id && i.size === sz && i.color === cl);
@@ -79,11 +76,7 @@
       if (afterDiscount > 0 && afterDiscount < CONFIG.freeDeliveryThreshold) {
         shipping = method === "pickup" ? 0 : method === "express" ? CONFIG.fees.express : stateName === "Lagos" ? CONFIG.fees.lagos : CONFIG.fees.interstate;
       }
-      return {
-        subtotal, discount, afterDiscount, shipping, total: afterDiscount + shipping,
-        freeRemaining: Math.max(0, CONFIG.freeDeliveryThreshold - afterDiscount),
-        freePct: Math.min(100, Math.round((afterDiscount / CONFIG.freeDeliveryThreshold) * 100))
-      };
+      return { subtotal, discount, afterDiscount, shipping, total: afterDiscount + shipping, freeRemaining: Math.max(0, CONFIG.freeDeliveryThreshold - afterDiscount), freePct: Math.min(100, Math.round((afterDiscount / CONFIG.freeDeliveryThreshold) * 100)) };
     }
   };
 })();
